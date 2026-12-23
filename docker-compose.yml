@@ -1,0 +1,30 @@
+# Two app instances sharing Postgres and Redis: http://localhost:3000 and :3001
+x-app: &app
+  build: .
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+x-env: &env
+  DATABASE_URL: postgres://krik:krik@db:5432/krik
+  REDIS_URL: redis://redis:6379
+  JWT_SECRET: local-dev-secret
+  ADMIN_EMAIL: admin@example.com
+  ADMIN_PASSWORD: adminpass
+  LLM_API_KEY: ${LLM_API_KEY:-}
+services:
+  app1:
+    <<: *app
+    ports: ["3000:3000"]
+    environment: *env
+  app2:
+    <<: *app
+    ports: ["3001:3000"]
+    environment:
+      <<: *env
+      SIMULATOR: "off"
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: krik, POSTGRES_PASSWORD: krik, POSTGRES_DB: krik }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "krik"], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7-alpine
