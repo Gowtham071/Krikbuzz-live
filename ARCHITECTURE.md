@@ -45,3 +45,16 @@ scrypt password hashes, HS256 tokens (7 days), role read from the database on ea
 ## Scaling across instances
 
 Set `REDIS_URL` on all instances and `SIMULATOR=off` on all but one. Balls and chat go through Redis; rate limits are shared in Redis. LLM budgets are per instance. The simulator instance has no automatic failover.
+
+## Data model
+
+| Table | Columns | Key |
+|---|---|---|
+| users | id, email, name, password (scrypt hash), role (fan or admin) | id; email is unique |
+| matches | id, state (JSON: score, over, batters, seq) | id |
+| balls | match_id, seq, innings, over_no, data (JSON) | (match_id, seq) |
+| predictions | user_id, match_id, innings, over_no, bucket, points | unique (user_id, match_id, innings, over_no) |
+| chat | id, match_id, user_id, name, text, at | id |
+| summaries | match_id, innings, data (JSON) | (match_id, innings) |
+
+`predictions.user_id` and `chat.user_id` reference `users.id`.

@@ -57,3 +57,35 @@ Overs and innings are numbered from 1. Innings keep counting up as the demo loop
 - Wicket alerts work only while the app is open in a tab. They are not server push.
 - Offline mode shows the app shell and last saved score.
 - One demo match.
+
+## Live demo and test login
+
+https://krikbuzz-live-lj6j.onrender.com
+
+Fan account: `demo@krikbuzz.test` / `demofan123` (or sign up with any email).
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| M1 Auth and roles | Built |
+| M2 Live feed and scorecard | Built |
+| M3 WebSocket delivery and replay | Built; 50-client load test not yet run on the live link |
+| M4 Predictions and leaderboard | Built |
+| M5 Chat, rate limit, moderation | Built |
+| M6 AI commentary and Ask the match | Built |
+| M7 Mobile UI and accessibility basics | Built |
+| G1 Redis fan-out across instances | In code; not used on the live deployment |
+| G2 AI innings summary | Built |
+| Voice Ask | In code (browser speech recognition); not tested |
+| Offline scorecard | Partial: app shell and last saved score |
+| Wicket notifications | Partial: only while the app is open in a tab |
+
+## AI usage log
+
+| Where | How AI was used |
+|---|---|
+| Application code, tests and docs | Written with help from an AI assistant (Claude) |
+| "Ask the match" fix | Claude found the wrong answers and wrote the fix |
+| Deployment (Supabase, Render, UptimeRobot) | Done by me, following Claude's step-by-step guidance |
+| Inside the app | Gemini for commentary, question classification, moderation and summaries |
